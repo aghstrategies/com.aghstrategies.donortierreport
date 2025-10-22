@@ -294,11 +294,11 @@ class CRM_Donortierreport_Form_Report_Donortier extends CRM_Report_Form_Contribu
     }
 
     $clause = NULL;
-    $relative = CRM_Utils_Array::value("receive_date_relative", $this->_params);
-    $from = CRM_Utils_Array::value("receive_date_from", $this->_params);
-    $to = CRM_Utils_Array::value("receive_date_to", $this->_params);
-    $fromTime = CRM_Utils_Array::value("receive_date_from_time", $this->_params);
-    $toTime = CRM_Utils_Array::value("receive_date_to_time", $this->_params);
+    $relative = $this->_params["receive_date_relative"] ?? NULL;
+    $from = $this->_params["receive_date_from"] ?? NULL;
+    $to = $this->_params["receive_date_to"] ?? NULL;
+    $fromTime = $this->_params["receive_date_from_time"] ?? NULL;
+    $toTime = $this->_params["receive_date_to_time"] ?? NULL;
 
     list($from, $to) = $this->getFromTo($relative, $from, $to, $fromTime, $toTime);
 
@@ -376,7 +376,7 @@ class CRM_Donortierreport_Form_Report_Donortier extends CRM_Report_Form_Contribu
             || $row == $prevRow || $rowOppositeNew == $prevRow) {
             $rows[$rowNum]['donornew_not_new'] = '';
           }
-          $pastTiersNew[$row['donortier_tier']][] = CRM_Utils_Array::value('donornew_not_new', $row);
+          $pastTiersNew[$row['donortier_tier']][] = $row['donornew_not_new'] ?? NULL;
         }
       }
       $prevRow = $row;
