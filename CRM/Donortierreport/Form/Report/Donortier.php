@@ -42,96 +42,96 @@ class CRM_Donortierreport_Form_Report_Donortier extends CRM_Report_Form_Contribu
   public function __construct() {
     parent::__construct();
 
-    $this->_options = array(
-      'tier1label' => array(
-        'title' => ts('Highest donor tier', array('domain' => 'com.aghstrategies.donortierreport')),
+    $this->_options = [
+      'tier1label' => [
+        'title' => ts('Highest donor tier', ['domain' => 'com.aghstrategies.donortierreport']),
         'type' => 'text',
-        'default' => ts('Major donor', array('domain' => 'com.aghstrategies.donortierreport')),
-      ),
-      'tier1threshold' => array(
-        'title' => ts('Lower threshold for highest donor tier', array('domain' => 'com.aghstrategies.donortierreport')),
+        'default' => ts('Major donor', ['domain' => 'com.aghstrategies.donortierreport']),
+      ],
+      'tier1threshold' => [
+        'title' => ts('Lower threshold for highest donor tier', ['domain' => 'com.aghstrategies.donortierreport']),
         'type' => 'text',
         'default' => 5000,
-      ),
-      'tier2label' => array(
-        'title' => ts('Second donor tier', array('domain' => 'com.aghstrategies.donortierreport')),
+      ],
+      'tier2label' => [
+        'title' => ts('Second donor tier', ['domain' => 'com.aghstrategies.donortierreport']),
         'type' => 'text',
-        'default' => ts('Mid-level donor', array('domain' => 'com.aghstrategies.donortierreport')),
-      ),
-      'tier2threshold' => array(
-        'title' => ts('Lower threshold for second donor tier', array('domain' => 'com.aghstrategies.donortierreport')),
+        'default' => ts('Mid-level donor', ['domain' => 'com.aghstrategies.donortierreport']),
+      ],
+      'tier2threshold' => [
+        'title' => ts('Lower threshold for second donor tier', ['domain' => 'com.aghstrategies.donortierreport']),
         'type' => 'text',
         'default' => 1000,
-      ),
-      'tier3label' => array(
-        'title' => ts('Third donor tier', array('domain' => 'com.aghstrategies.donortierreport')),
+      ],
+      'tier3label' => [
+        'title' => ts('Third donor tier', ['domain' => 'com.aghstrategies.donortierreport']),
         'type' => 'text',
-        'default' => ts('Small donor', array('domain' => 'com.aghstrategies.donortierreport')),
-      ),
-      'tier3threshold' => array(
-        'title' => ts('Lower threshold for third donor tier', array('domain' => 'com.aghstrategies.donortierreport')),
+        'default' => ts('Small donor', ['domain' => 'com.aghstrategies.donortierreport']),
+      ],
+      'tier3threshold' => [
+        'title' => ts('Lower threshold for third donor tier', ['domain' => 'com.aghstrategies.donortierreport']),
         'type' => 'text',
         'default' => 100,
-      ),
-      'tier4label' => array(
-        'title' => ts('Lowest donor tier', array('domain' => 'com.aghstrategies.donortierreport')),
+      ],
+      'tier4label' => [
+        'title' => ts('Lowest donor tier', ['domain' => 'com.aghstrategies.donortierreport']),
         'type' => 'text',
-        'default' => ts('Micro donor', array('domain' => 'com.aghstrategies.donortierreport')),
-      ),
-    );
+        'default' => ts('Micro donor', ['domain' => 'com.aghstrategies.donortierreport']),
+      ],
+    ];
 
-    $newColumns = array(
-      'donortier' => array(
+    $newColumns = [
+      'donortier' => [
         'alias' => 'donortier',
-        'fields' => array(
-          'tier' => array(
-            'title' => ts('Tier', array('domain' => 'com.aghstrategies.donortierreport')),
+        'fields' => [
+          'tier' => [
+            'title' => ts('Tier', ['domain' => 'com.aghstrategies.donortierreport']),
             'type' => CRM_Utils_Type::T_STRING,
             'default' => TRUE,
-          ),
-        ),
-        'group_bys' => array(
-          'tier' => array(
-            'title' => ts('Tier', array('domain' => 'com.aghstrategies.donortierreport')),
+          ],
+        ],
+        'group_bys' => [
+          'tier' => [
+            'title' => ts('Tier', ['domain' => 'com.aghstrategies.donortierreport']),
             'default' => TRUE,
-          ),
-        ),
-        'filters' => array(
-          'tier' => array(
-            'title' => ts('Tier', array('domain' => 'com.aghstrategies.donortierreport')),
+          ],
+        ],
+        'filters' => [
+          'tier' => [
+            'title' => ts('Tier', ['domain' => 'com.aghstrategies.donortierreport']),
             'operatorType' => CRM_Report_Form::OP_MULTISELECT,
             'options' => $this->getTierLabels(),
-          ),
-        ),
-      ),
-      'donornew' => array(
+          ],
+        ],
+      ],
+      'donornew' => [
         'alias' => 'donornew',
-        'fields' => array(
-          'not_new' => array(
-            'title' => ts('Is new?', array('domain' => 'com.aghstrategies.donortierreport')),
+        'fields' => [
+          'not_new' => [
+            'title' => ts('Is new?', ['domain' => 'com.aghstrategies.donortierreport']),
             'type' => CRM_Utils_Type::T_BOOLEAN,
             'dbAlias' => 'COALESCE(donornew_civireport.not_new, 0)',
             'default' => TRUE,
-          ),
-        ),
-        'group_bys' => array(
-          'not_new' => array(
-            'title' => ts('Is new?', array('domain' => 'com.aghstrategies.donortierreport')),
+          ],
+        ],
+        'group_bys' => [
+          'not_new' => [
+            'title' => ts('Is new?', ['domain' => 'com.aghstrategies.donortierreport']),
             'default' => TRUE,
-          ),
-        ),
-        'filters' => array(
-          'not_new' => array(
-            'title' => ts('Is new?', array('domain' => 'com.aghstrategies.donortierreport')),
-          ),
-        ),
-      ),
-    );
+          ],
+        ],
+        'filters' => [
+          'not_new' => [
+            'title' => ts('Is new?', ['domain' => 'com.aghstrategies.donortierreport']),
+          ],
+        ],
+      ],
+    ];
     $this->_columns = array_merge($newColumns, $this->_columns);
 
     // AGH #15088 If core Contribution Summary Report does not include a contact type filter add one
     if (empty($this->_columns['civicrm_contact']['filters'])) {
-      $this->_columns['civicrm_contact']['filters'] = array('contact_type' => array('title' => ts('Contact Type')));
+      $this->_columns['civicrm_contact']['filters'] = ['contact_type' => ['title' => ts('Contact Type')]];
     }
 
     // Unset defaults from donor summary:
@@ -148,9 +148,9 @@ class CRM_Donortierreport_Form_Report_Donortier extends CRM_Report_Form_Contribu
    */
   public function addOptions() {
     if (!empty($this->_options)) {
-      $defaults = array();
+      $defaults = [];
       foreach ($this->_options as $fieldName => $field) {
-        $options = array();
+        $options = [];
 
         switch ($field['type']) {
           case 'select':
@@ -178,11 +178,11 @@ class CRM_Donortierreport_Form_Report_Donortier extends CRM_Report_Form_Contribu
       $this->setDefaults($defaults);
     }
     if (!empty($this->_options)) {
-      $this->tabs['ReportOptions'] = array(
-        'title' => ts('Display Options', array('domain' => 'com.aghstrategies.donortierreport')),
+      $this->tabs['ReportOptions'] = [
+        'title' => ts('Display Options', ['domain' => 'com.aghstrategies.donortierreport']),
         'tpl' => 'ReportOptions',
         'div_label' => 'other-options',
-      );
+      ];
     }
     $this->assign('otherOptions', $this->_options);
   }
@@ -238,7 +238,7 @@ class CRM_Donortierreport_Form_Report_Donortier extends CRM_Report_Form_Contribu
    * Fix where clause to exclude tiers and not_new temp tables.
    */
   private function cleanWhere() {
-    $newWhereClauses = array();
+    $newWhereClauses = [];
     foreach ($this->_whereClauses as $whereClause) {
       if (strpos($whereClause, $this->_aliases['donortier']) === FALSE && strpos($whereClause, $this->_aliases['donornew']) === FALSE) {
         $newWhereClauses[] = $whereClause;
@@ -283,7 +283,7 @@ class CRM_Donortierreport_Form_Report_Donortier extends CRM_Report_Form_Contribu
    * Mostly borrowed from CRM_Report_Form::where().
    */
   public function newWhere() {
-    $newWhereClauses = array();
+    $newWhereClauses = [];
 
     foreach ($this->_whereClauses as $whereClause) {
       if (strpos($whereClause, $this->_aliases['civicrm_contribution'] . '.receive_date') === FALSE
@@ -333,12 +333,12 @@ class CRM_Donortierreport_Form_Report_Donortier extends CRM_Report_Form_Contribu
    */
   public function getTierLabels() {
     $filteredOptions = filter_var_array($this->_submitValues, FILTER_SANITIZE_STRING);
-    $tiers = array(
+    $tiers = [
       1 => CRM_Utils_Array::value('tier1label', $filteredOptions, $this->_options['tier1label']['default']),
       2 => CRM_Utils_Array::value('tier2label', $filteredOptions, $this->_options['tier2label']['default']),
       3 => CRM_Utils_Array::value('tier3label', $filteredOptions, $this->_options['tier3label']['default']),
       4 => CRM_Utils_Array::value('tier4label', $filteredOptions, $this->_options['tier4label']['default']),
-    );
+    ];
     return $tiers;
   }
 
@@ -352,24 +352,24 @@ class CRM_Donortierreport_Form_Report_Donortier extends CRM_Report_Form_Contribu
    *   Rows generated by SQL, with an array for each row.
    */
   public function alterDisplay(&$rows) {
-    $prevRow = array();
+    $prevRow = [];
 
     $tiers = $this->getTierLabels();
 
-    $pastTiersNew = array();
+    $pastTiersNew = [];
     foreach ($rows as $rowNum => $row) {
       if (!empty($row['donornew_not_new'])) {
-        $rows[$rowNum]['donornew_not_new'] = ts('No', array('domain' => 'com.aghstrategies.donortierreport'));
+        $rows[$rowNum]['donornew_not_new'] = ts('No', ['domain' => 'com.aghstrategies.donortierreport']);
       }
       else {
-        $rows[$rowNum]['donornew_not_new'] = ts('Yes', array('domain' => 'com.aghstrategies.donortierreport'));
+        $rows[$rowNum]['donornew_not_new'] = ts('Yes', ['domain' => 'com.aghstrategies.donortierreport']);
       }
 
       if (!empty($row['donortier_tier'])) {
         $rows[$rowNum]['donortier_tier'] = $tiers[$row['donortier_tier']];
 
         // Handle repeating labels on rollup.
-        if ($this->_rollup && $this->_params['group_bys'] == array('tier' => 1, 'not_new' => 1)) {
+        if ($this->_rollup && $this->_params['group_bys'] == ['tier' => 1, 'not_new' => 1]) {
           $rowOppositeNew = $row;
           $rowOppositeNew['donornew_not_new'] = empty($row['donornew_not_new']) ? 1 : 0;
           if ((!empty($pastTiersNew[$row['donortier_tier']]) && in_array(CRM_Utils_Array::value('donornew_not_new', $row), $pastTiersNew[$row['donortier_tier']]))
@@ -400,11 +400,11 @@ class CRM_Donortierreport_Form_Report_Donortier extends CRM_Report_Form_Contribu
   public function getOperationPair($type = "string", $fieldName = NULL) {
     $result = parent::getOperationPair($type, $fieldName);
     if ($fieldName == 'not_new') {
-      $result = array(
-        '' => ts('Any', array('domain' => 'com.aghstrategies.donortierreport')),
-        'nnll' => ts('No', array('domain' => 'com.aghstrategies.donortierreport')),
-        'nll' => ts('Yes', array('domain' => 'com.aghstrategies.donortierreport')),
-      );
+      $result = [
+        '' => ts('Any', ['domain' => 'com.aghstrategies.donortierreport']),
+        'nnll' => ts('No', ['domain' => 'com.aghstrategies.donortierreport']),
+        'nll' => ts('Yes', ['domain' => 'com.aghstrategies.donortierreport']),
+      ];
     }
     return $result;
   }
